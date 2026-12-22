@@ -17,8 +17,7 @@
       </div>
       <div>
         <h1>Aless Oliveira</h1>
-        <p>Psicólogo, Software Engineer<br>e escritor.</p>
-        <p class="role">Hoje sou <b>Product Owner na HP</b>.</p>
+        <p>Software Engineer, Psicólogo e escritor.</p>
       </div>
       <nav aria-label="Perfis">
         <a href="https://www.linkedin.com/in/alessander-oliveira/">LinkedIn ↗</a>
@@ -35,6 +34,10 @@
       </button>
     </aside>
     <h2 class="current">O que ando fazendo por aí</h2>
+    <button class="area work" data-panel="hp">
+      <small>Trabalho</small>Product Owner na HP
+      <span class="company" aria-hidden="true">HP</span>
+    </button>
     <button class="area psychology" data-panel="psico">
       <small>Psicologia</small>Retomando a clínica
       <img src="poltrona.webp" alt="">
@@ -57,12 +60,16 @@
     <p>Comecei pela Ciência da Computação. Anos depois, voltei à sala de aula para estudar Psicologia. Foi nessa época que comecei a escrever o Psicofilosofando.</p>
     <p>Na HP, atuo como Product Owner. Fora do trabalho, desenvolvo projetos próprios. Entre uma coisa e outra, toco guitarra. Essa parte da história fica no lado B.</p>
   </template>
+  <template id="hp">
+    <p>Na HP, trabalho como Product Owner. Parte do meu trabalho é entender o que as pessoas precisam, definir prioridades e acompanhar as entregas com o time de engenharia.</p>
+    <a href="https://www.linkedin.com/in/alessander-oliveira/">Ver trajetória no LinkedIn ↗</a>
+  </template>
   <template id="psico">
     <p>Estou retomando aos poucos os atendimentos em psicologia clínica. Para saber sobre horários e modalidade de atendimento, entre em contato comigo pelo LinkedIn.</p>
     <a href="https://www.linkedin.com/in/alessander-oliveira/">Consultar disponibilidade ↗</a>
   </template>
   <template id="tech">
-    <p>Na HP, trabalho como Product Owner. Em paralelo, estou desenvolvendo um projeto próprio que nasceu de uma pergunta bem prática.</p>
+    <p>O IVENA é um projeto meu que nasceu de uma pergunta bem prática.</p>
     <p>Como organizar o trabalho de uma instituição quando uma mesma pessoa participa de vários grupos e desempenha funções diferentes em cada um?</p>
     <p>Essa é uma das questões que estou trabalhando no <b>IVENA</b>, um sistema em desenvolvimento para gestão de instituições e comunidades. Ele reúne cadastros, atividades, grupos e contribuições.</p>
     <a href="https://github.com/athaless">Meu perfil no GitHub ↗</a>
