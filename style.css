@@ -97,6 +97,8 @@ aside > * { padding: 19px 22px }
 .contact { background: var(--sage); display: flex; flex-direction: column; justify-content: center; text-decoration: none }
 .contact small { margin-top: 9px; letter-spacing: 0 }
 .area {
+  position: relative; overflow: hidden; border-radius: 22px;
+  font-family: Georgia, serif; line-height: 1.12; letter-spacing: -.04em;
   grid-column: span 3;
   font-size: clamp(21px, 2vw, 27px);
   padding: clamp(16px, 1.6vw, 24px);
@@ -121,13 +123,20 @@ aside [data-panel], .contact { padding-right: 57px }
 aside [data-panel]::after { top: calc(50% - 17px) }
 :is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
 .work { background: #d1e2e9; color: #19384b }
-.company {
-  margin: auto;
-  font: bold italic 76px/1 Georgia, serif;
-  letter-spacing: -.08em;
-  color: #1e5474;
+.company { margin: auto; width: 90px }
+.study { background: #e3dceb; color: #493952 }
+.study h3 { font: inherit; margin: 0 }
+.study svg { width: 118px; margin: auto }
+.detail { font: 15px/1.35 Arial, sans-serif; letter-spacing: 0; margin-top: 6px }
+@media (min-width: 951px) {
+  main { grid-template-columns: repeat(60, minmax(0, 1fr)) }
+  header { grid-column: span 25 }
+  .portrait { grid-column: span 20 }
+  aside { grid-column: span 15 }
+  .area { grid-column: span 12; padding: 17px; font-size: clamp(21px, 1.85vw, 25px) }
+  .tech .product { font-size: clamp(46px, 4.6vw, 58px) }
 }
-.psychology img { height: 50%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
+.psychology img { height: 39%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
 .dark .psychology img { filter: invert(1); mix-blend-mode: screen }
 .tech { color: #fffbee; background: var(--forest) }
 .product {
@@ -169,6 +178,9 @@ dialog::backdrop { background: #14171199 }
 dialog form { float: right }
 dialog button { font: 28px/40px Arial; width: 40px; text-align: center }
 h2 { margin: 4px 0 25px }
+@media (min-width: 701px) and (max-width: 950px) {
+  main .writing { grid-column: 1/-1 }
+}
 @media (max-width: 950px) {
   header, .portrait { grid-column: span 6 }
   aside { grid-column: 1/-1; grid-template: auto / 1fr 1fr 1.6fr .65fr }
