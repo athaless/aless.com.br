@@ -62,7 +62,6 @@ time { font-size: 20px }
 h1, h2, [data-panel], .contact { font: normal clamp(25px, 2.3vw, 32px)/1.12 Georgia, serif; letter-spacing: -.04em }
 h1 { margin: 0; font-size: clamp(43px, 5.5vw, 74px); letter-spacing: -.065em }
 header p { margin: 12px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3 }
-header .role { font-size: 16px; margin-top: 8px }
 .current {
   grid-column: 1 / -1;
   display: flex;
@@ -98,7 +97,9 @@ aside > * { padding: 19px 22px }
 .contact { background: var(--sage); display: flex; flex-direction: column; justify-content: center; text-decoration: none }
 .contact small { margin-top: 9px; letter-spacing: 0 }
 .area {
-  grid-column: span 4;
+  grid-column: span 3;
+  font-size: clamp(21px, 2vw, 27px);
+  padding: clamp(16px, 1.6vw, 24px);
   display: flex;
   flex-direction: column;
   height: clamp(245px, 21vw, 280px);
@@ -119,7 +120,14 @@ aside > * { padding: 19px 22px }
 aside [data-panel], .contact { padding-right: 57px }
 aside [data-panel]::after { top: calc(50% - 17px) }
 :is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
-.psychology img { height: 56%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
+.work { background: #d1e2e9; color: #19384b }
+.company {
+  margin: auto;
+  font: bold italic 76px/1 Georgia, serif;
+  letter-spacing: -.08em;
+  color: #1e5474;
+}
+.psychology img { height: 50%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
 .dark .psychology img { filter: invert(1); mix-blend-mode: screen }
 .tech { color: #fffbee; background: var(--forest) }
 .product {
@@ -132,8 +140,8 @@ aside [data-panel]::after { top: calc(50% - 17px) }
 .book {
   position: absolute;
   top: 49%;
-  left: 26%;
-  transform: rotate(-10deg);
+  left: 50%;
+  transform: translateX(-50%) rotate(-10deg);
   background: #913f2c;
   color: #fff4d9;
   padding: 27px 14px 90px 19px;
@@ -164,8 +172,7 @@ h2 { margin: 4px 0 25px }
 @media (max-width: 950px) {
   header, .portrait { grid-column: span 6 }
   aside { grid-column: 1/-1; grid-template: auto / 1fr 1fr 1.6fr .65fr }
-  .area { font-size: 22px }
-  .book { left: 15% }
+  .area { grid-column: span 6; font-size: 24px }
 }
 @media (max-width: 700px) {
   main { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px }
@@ -180,7 +187,6 @@ h2 { margin: 4px 0 25px }
   .vinyl { width: 40px }
   .portrait { object-position: 48% center }
   .area { font-size: 26px }
-  .book { left: 25% }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; animation: none !important }
