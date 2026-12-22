@@ -1,0 +1,168 @@
+* { box-sizing: border-box }
+body {
+  --ground: #e8e5db;
+  --paper: #faf8f0;
+  --ink: #232821;
+  --sage: #d6dec8;
+  --forest: #30483d;
+  --gap: 7px;
+  --pad: clamp(20px, 2.2vw, 36px);
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.45 Arial, sans-serif;
+}
+.dark {
+  --ground: #111513;
+  --paper: #282e2a;
+  --ink: #faf7ed;
+  --sage: #414e42;
+  --forest: #284337;
+}
+main {
+  width: min(94%, 1190px);
+  margin: 3vw auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+button, a {
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a { text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #ce692f; outline-offset: 2px; z-index: 2 }
+main > *, aside > * {
+  position: relative;
+  border-radius: 22px;
+  background: var(--paper);
+  overflow: hidden;
+  padding: var(--pad);
+}
+header {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.top, nav, small, #theme, #disc { font: 14px/1.5 'Courier New', monospace }
+.top { display: flex; justify-content: space-between; text-align: right }
+strong { font: bold 42px/.95 Georgia, serif; letter-spacing: -3px }
+strong span { color: #b55632 }
+time { font-size: 20px }
+h1, h2, [data-panel], .contact { font: normal clamp(25px, 2.3vw, 32px)/1.12 Georgia, serif; letter-spacing: -.04em }
+h1 { margin: 0; font-size: clamp(43px, 5.5vw, 74px); letter-spacing: -.065em }
+header p { margin: 12px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3 }
+nav { display: flex; gap: 24px }
+.portrait { grid-column: span 4; width: 100%; height: 100%; min-width: 0; object-fit: cover; padding: 0 }
+aside {
+  grid-column: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr 1.4fr auto;
+  gap: var(--gap);
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+aside > * { padding: 19px 22px }
+#theme, #disc { display: flex; align-items: center; gap: 12px }
+#theme span { font-size: 26px; line-height: 1 }
+.contact { background: var(--sage); display: flex; flex-direction: column; justify-content: center; text-decoration: none }
+.contact small { margin-top: 9px; letter-spacing: 0 }
+.area {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  height: clamp(245px, 21vw, 280px);
+}
+.area small { margin-bottom: 12px; letter-spacing: .02em }
+[data-panel]::after, .contact::after {
+  content: '↗';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font: 21px/34px Arial, sans-serif;
+  width: 34px;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+  transition: transform .2s;
+}
+aside [data-panel], .contact { padding-right: 57px }
+aside [data-panel]::after { top: calc(50% - 17px) }
+:is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
+.psychology img { height: 56%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
+.dark .psychology img { filter: invert(1); mix-blend-mode: screen }
+.tech { color: #fffbee; background: var(--forest) }
+.product {
+  margin: auto;
+  font: 600 64px/1 Arial, sans-serif;
+  letter-spacing: -.065em;
+  color: #dce9b8;
+}
+.writing { background: #ebcdb1; color: #35271e }
+.book {
+  position: absolute;
+  top: 49%;
+  left: 26%;
+  transform: rotate(-10deg);
+  background: #913f2c;
+  color: #fff4d9;
+  padding: 27px 14px 90px 19px;
+  font-size: 23px;
+  border-left: 7px solid #713323;
+  box-shadow: 5px 3px #faf0db, 7px 4px #713323, 9px 7px 16px #55341b55;
+}
+.book i { display: block; font-size: 13px; letter-spacing: 0; width: 145px; margin-top: 12px }
+#disc { min-height: 88px; justify-content: center }
+.vinyl {
+  width: 58px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 3%, #bc623f 4% 28%, transparent 29%),
+    repeating-radial-gradient(circle, transparent 0 2px, #ffffff24 2px 3px),
+    conic-gradient(#131313, #555, #131313 30% 50%, #555, #131313 80%);
+}
+.wizard { position: absolute; transform: translateX(0); opacity: 0; transition: .3s }
+#disc:is(:hover,:focus-visible) .wizard { opacity: 1; transform: translateX(-44px); font-size: 28px }
+#disc:is(:hover,:focus-visible) .vinyl { animation: spin 3s infinite linear }
+@keyframes spin { to { transform: rotate(360deg) } }
+dialog { width: min(90%, 500px); padding: 32px; border: none; background: var(--paper); color: inherit; border-radius: 22px }
+dialog::backdrop { background: #14171199 }
+dialog form { float: right }
+dialog button { font: 28px/40px Arial; width: 40px; text-align: center }
+h2 { margin: 4px 0 25px }
+@media (max-width: 950px) {
+  header, .portrait { grid-column: span 6 }
+  aside { grid-column: 1/-1; grid-template: auto / 1fr 1fr 1.6fr .65fr }
+  .area { font-size: 22px }
+  .book { left: 15% }
+}
+@media (max-width: 700px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px }
+  header, aside, .area { grid-column: 1/-1 }
+  header { gap: 24px }
+  .portrait { grid-column: 1; grid-row: 2; height: 100%; min-height: 0 }
+  aside { grid-column: 2; grid-template: auto auto auto auto / 1fr }
+  aside > *, aside [data-panel], .contact { font-size: 18px; padding: 12px; overflow-wrap: anywhere }
+  aside [data-panel]::after, .contact::after { display: none }
+  #theme, .contact small { font-size: 12px }
+  #disc { min-height: 54px; padding: 7px }
+  .vinyl { width: 40px }
+  .portrait { object-position: 48% center }
+  .area { font-size: 26px }
+  .book { left: 25% }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important }
+}
