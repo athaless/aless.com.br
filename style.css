@@ -87,7 +87,7 @@ aside > * { padding: 19px 22px }
   padding: clamp(16px, 1.6vw, 24px);
   display: flex;
   flex-direction: column;
-  min-height: 245px;
+  min-height: 154px;
 }
 .area small { margin-bottom: 12px; letter-spacing: .02em }
 [data-panel]::after, .contact::after {
@@ -112,29 +112,15 @@ aside [data-panel]::after { top: calc(50% - 17px) }
 :is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
 .work { background: #d1e2e9; color: #19384b }
 .study { background: #e3dceb; color: #493952 }
-.area svg { width: 108px; height: 76px; margin: auto auto 0 }
 .events { background: #ede4cf; color: #473828 }
 .psychology { background: var(--sage) }
 .area small { padding-right: 35px; font-size: 13px }
-.area { gap: 3px }
-.area img { width: 156px; height: 96px; object-fit: contain; margin: auto auto -15px; mix-blend-mode: multiply }
+.area { gap: 3px; padding-block: 24px }
+.area .registration { font-size: 14px }
+.registration span { white-space: nowrap }
 .detail { font: 15px/1.35 Arial, sans-serif; letter-spacing: 0; margin-top: 6px }
-.dark .psychology img { filter: invert(1); mix-blend-mode: screen }
 .tech { color: #fffbee; background: var(--forest) }
 .writing { background: #ebcdb1; color: #35271e }
-.book {
-  position: absolute;
-  top: calc(100% - 90px);
-  left: 50%;
-  transform: translateX(-50%) rotate(-10deg);
-  background: #913f2c;
-  color: #fff4d9;
-  padding: 27px 14px 90px 19px;
-  font-size: 23px;
-  border-left: 7px solid #713323;
-  box-shadow: 5px 3px #faf0db, 7px 4px #713323, 9px 7px 16px #55341b55;
-}
-.book i { display: block; font-size: 13px; letter-spacing: 0; width: 145px; margin-top: 12px }
 #disc { min-height: 88px; justify-content: center }
 .vinyl {
   width: 58px;
