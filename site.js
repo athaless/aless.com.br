@@ -59,17 +59,24 @@ dialog.onclick = event => {
 };
 
 const portrait = document.querySelector('.portrait');
-const motion = matchMedia('(hover:hover) and (pointer:fine) and (min-width:951px) and (prefers-reduced-motion:no-preference)');
+const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 function resetLook() { delete portrait.dataset.look }
 document.addEventListener('pointermove', event => {
   if (!motion.matches || event.pointerType !== 'mouse' || dialog.open) return;
   const rect = portrait.getBoundingClientRect();
-  if (Math.abs(rect.width / rect.height - 1) > .055) return resetLook();
-  if (event.clientX < rect.left) portrait.dataset.look = 'left';
-  else if (event.clientX > rect.right) portrait.dataset.look = 'right';
+  const center = rect.left + rect.width / 2;
+  const margin = rect.width * .13;
+  if (event.clientX < center - margin) portrait.dataset.look = 'left';
+  else if (event.clientX > center + margin) portrait.dataset.look = 'right';
   else resetLook();
 });
 document.documentElement.addEventListener('pointerleave', resetLook);
 window.addEventListener('blur', resetLook);
-window.addEventListener('resize', resetLook);
+// Alinha a máscara dos olhos à foto quadrada ampliada por object-fit: cover.
+new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  portrait.style.setProperty('--photo-size', Math.max(width, height) + 'px');
+  resetLook();
+}).observe(portrait);
+dialog.addEventListener('close', resetLook);
 motion.addEventListener('change', resetLook);
