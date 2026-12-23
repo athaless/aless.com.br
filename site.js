@@ -29,6 +29,7 @@ const content = document.querySelector('#content');
 function openPanel(id, title) {
   document.querySelector('#title').textContent = title;
   content.replaceChildren(document.getElementById(id).content.cloneNode(true));
+  if (id === 'outliers') content.querySelector('a').href = side + 'outliers.html';
   loadArt(content);
   resetLook();
   dialog.showModal();
@@ -79,11 +80,6 @@ document.addEventListener('pointermove', event => {
 });
 document.documentElement.addEventListener('pointerleave', resetLook);
 window.addEventListener('blur', resetLook);
-// Alinha a máscara dos olhos à foto quadrada ampliada por object-fit: cover.
-new ResizeObserver(([entry]) => {
-  const { width, height } = entry.contentRect;
-  portrait.style.setProperty('--photo-size', Math.max(width, height) + 'px');
-  resetLook();
-}).observe(portrait);
+window.addEventListener("resize", resetLook);
 dialog.addEventListener('close', resetLook);
 motion.addEventListener('change', resetLook);
