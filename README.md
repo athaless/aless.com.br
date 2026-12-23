@@ -11,4 +11,4 @@ A pasta `side-b/` reúne as páginas, imagens e estilos da versão 59. O blog fi
 
 O fantoche e a capa do disco são carregados da pasta do Lado B. Sem ela, o player ainda abre. O conteúdo externo do SoundCloud é carregado apenas ao abrir o vinil. Fechar a janela interrompe o áudio.
 
-O retrato acompanha o mouse na horizontal em qualquer proporção. Toques não acionam o efeito e a preferência por redução de movimento é respeitada.
+O retrato acompanha o mouse em nove posições, incluindo as diagonais. Toques não acionam o efeito e a preferência por redução de movimento é respeitada.

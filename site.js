@@ -30,6 +30,7 @@ function openPanel(id, title) {
   document.querySelector('#title').textContent = title;
   content.replaceChildren(document.getElementById(id).content.cloneNode(true));
   loadArt(content);
+  resetLook();
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -60,15 +61,21 @@ dialog.onclick = event => {
 
 const portrait = document.querySelector('.portrait');
 const motion = matchMedia('(prefers-reduced-motion:no-preference)');
-function resetLook() { delete portrait.dataset.look }
+function resetLook() {
+  delete portrait.dataset.look;
+  delete portrait.dataset.vertical;
+}
 document.addEventListener('pointermove', event => {
   if (!motion.matches || event.pointerType !== 'mouse' || dialog.open) return;
   const rect = portrait.getBoundingClientRect();
-  const center = rect.left + rect.width / 2;
-  const margin = rect.width * .13;
-  if (event.clientX < center - margin) portrait.dataset.look = 'left';
-  else if (event.clientX > center + margin) portrait.dataset.look = 'right';
-  else resetLook();
+  // O centro do olhar acompanha o recorte da foto, inclusive em telas largas.
+  const size = Math.max(rect.width, rect.height);
+  const dx = event.clientX - (rect.left + rect.width / 2);
+  const dy = event.clientY - (rect.top + rect.height / 2 - size * .117);
+  const x = Math.abs(dx) < size * .13 ? 'center' : dx < 0 ? 'left' : 'right';
+  const y = Math.abs(dy) < size * .10 ? 'center' : dy < 0 ? 'up' : 'down';
+  if (portrait.dataset.look !== x) portrait.dataset.look = x;
+  if (portrait.dataset.vertical !== y) portrait.dataset.vertical = y;
 });
 document.documentElement.addEventListener('pointerleave', resetLook);
 window.addEventListener('blur', resetLook);

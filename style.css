@@ -150,16 +150,21 @@ dialog { max-height: 86svh; overflow-wrap: anywhere }
 dialog form { position: sticky; top: 0; background: var(--paper); border-radius: 50% }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover }
 @media (prefers-reduced-motion:no-preference) {
-  .portrait::after {
+  .portrait::before, .portrait::after {
     content: ""; position: absolute; top: 50%; left: 50%;
     width: var(--photo-size, 100%); aspect-ratio: 1;
     translate: -50% -50%; pointer-events: none;
-    background: center / cover url("olhar.webp");
+    z-index: 1;
+    background: center calc(50% + var(--shift, 0px)) / cover no-repeat url("retrato.webp");
     mask-image: radial-gradient(ellipse 6% 1.8% at 39% 38.3%, black 65%, transparent),
                 radial-gradient(ellipse 6% 1.8% at 61% 38.3%, black 65%, transparent);
-    opacity: 0; transition: opacity .17s;
+    opacity: 0; transition: opacity .12s, background-position .14s;
   }
-  .portrait[data-look]::after { opacity: 1 }
+  .portrait::after { background-image: url("olhar.webp") }
+  .portrait[data-vertical="up"] { --shift: calc(var(--photo-size) * -.010) }
+  .portrait[data-vertical="down"] { --shift: calc(var(--photo-size) * .010) }
+  .portrait:is([data-vertical="up"], [data-vertical="down"])::before,
+  .portrait:is([data-look="left"], [data-look="right"])::after { opacity: 1 }
   .portrait[data-look="right"]::after { transform: scaleX(-1) }
 }
 @media (max-width: 950px) {
