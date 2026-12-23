@@ -193,3 +193,54 @@ dialog form { position: sticky; top: 0; background: var(--paper); border-radius:
 @media (min-width: 701px) and (max-width: 950px) {
   .band { grid-column: 1 / -1 }
 }
+
+/* Experimento de luz e sombra em blocos de cor. */
+body {
+  --ground: #f4ead1;
+  --paper: #fff9e8;
+  --ink: #211c27;
+  --sage: #b6d7a9;
+  --line: #211c27;
+  --gap: 12px;
+  background-image: radial-gradient(#42274020 .9px, transparent 1px);
+  background-size: 6px 6px;
+}
+body.dark {
+  --ground: #292535;
+  --paper: #3f394e;
+  --ink: #fff6dc;
+  --sage: #385647;
+  --line: #0d0b13;
+}
+main > :not(aside), aside > *, dialog {
+  border-radius: 17px;
+  outline: 3px solid var(--line);
+  outline-offset: -2px;
+  box-shadow: 4px 5px 0 var(--line);
+}
+header, .area, aside > *, dialog {
+  background-image:
+    linear-gradient(127deg, #fffbda59 0 9%, transparent 9.2%),
+    linear-gradient(137deg, transparent 0 73%, #39204620 73.2% 87%, #39204638 87.2%);
+  box-shadow: inset 0 -7px #24163225, inset 0 4px #fff7dc55, 4px 5px var(--line);
+}
+.work { background-color: #99d4f0 }
+.study { background-color: #c9b3ef }
+.tech { background-color: #17534e }
+.writing { background-color: #ffad7c }
+.events { background-color: #ffda77 }
+.band { background-color: #8e3051 }
+h1, .area, aside [data-panel], h2 { font-weight: bold }
+h1 { text-shadow: 2px 3px #dd754578 }
+.area small, .top, nav, .contact small { font-weight: bold }
+.area small { text-transform: uppercase; letter-spacing: .04em }
+[data-panel]::after { border: 2px solid; background-color: #fff8e4; color: #211c27; box-shadow: 2px 2px #211c27 }
+body main [data-panel]::after { filter: none; border-color: #211c27 }
+.vinyl { outline: 2px solid #171221; box-shadow: 3px 3px #211c273d }
+main button:focus-visible, main a:focus-visible { outline: 4px solid #e95619; outline-offset: 1px }
+@media (hover: hover) {
+  .area:hover, aside > :hover { transform: translate(-1px,-2px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .area:hover, aside > :hover { transform: none }
+}
