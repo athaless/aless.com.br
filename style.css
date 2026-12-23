@@ -183,3 +183,13 @@ dialog form { position: sticky; top: 0; background: var(--paper); border-radius:
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; animation: none !important }
 }
+
+.band { background: #793749; color: #fff5e7 }
+.band::after { filter: invert(1); border-color: #2226 }
+@media (min-width: 951px) {
+  .tech, .writing { grid-column: span 3 }
+  .band { grid-column: span 2 }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .band { grid-column: 1 / -1 }
+}

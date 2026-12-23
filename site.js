@@ -29,6 +29,7 @@ const content = document.querySelector('#content');
 function openPanel(id, title) {
   document.querySelector('#title').textContent = title;
   content.replaceChildren(document.getElementById(id).content.cloneNode(true));
+  if (id === 'outliers') content.querySelector('a').href = side + 'outliers.html';
   loadArt(content);
   resetLook();
   dialog.showModal();
