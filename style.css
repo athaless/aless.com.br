@@ -106,7 +106,7 @@ aside > * { padding: 19px 22px }
 }
 .tech::after, .dark :is(.psychology,aside [data-panel],.contact)::after { filter: invert(1); border-color: #2226 }
 #copy { width: auto; font: 16px Arial, sans-serif; padding: 12px 18px; border-radius: 20px; background: var(--sage) }
-header small { display: block; margin-top: 9px; font-size: 13px }
+
 aside [data-panel], .contact { padding-right: 57px }
 aside [data-panel]::after { top: calc(50% - 17px) }
 :is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
@@ -149,23 +149,16 @@ dd { margin: 4px 0 16px }
 dialog { max-height: 86svh; overflow-wrap: anywhere }
 dialog form { position: sticky; top: 0; background: var(--paper); border-radius: 50% }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover }
-@media (prefers-reduced-motion:no-preference) {
-  .portrait::before, .portrait::after {
-    content: ""; position: absolute; top: 50%; left: 50%;
-    width: var(--photo-size, 100%); aspect-ratio: 1;
-    translate: -50% -50%; pointer-events: none;
-    z-index: 1;
-    background: center calc(50% + var(--shift, 0px)) / cover no-repeat url("retrato.webp");
-    mask-image: radial-gradient(ellipse 6% 1.8% at 39% 38.3%, black 65%, transparent),
-                radial-gradient(ellipse 6% 1.8% at 61% 38.3%, black 65%, transparent);
-    opacity: 0; transition: opacity .12s, background-position .14s;
+.signature { font: italic 18px/1.5 Georgia, serif; margin: 24px 0 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait img {
+    transform: perspective(950px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) scale(1.025);
+    transition: transform .42s ease-out;
   }
-  .portrait::after { background-image: url("olhar.webp") }
-  .portrait[data-vertical="up"] { --shift: calc(var(--photo-size) * -.010) }
-  .portrait[data-vertical="down"] { --shift: calc(var(--photo-size) * .010) }
-  .portrait:is([data-vertical="up"], [data-vertical="down"])::before,
-  .portrait:is([data-look="left"], [data-look="right"])::after { opacity: 1 }
-  .portrait[data-look="right"]::after { transform: scaleX(-1) }
+  .portrait[data-look="left"] { --yaw: -3deg }
+  .portrait[data-look="right"] { --yaw: 3deg }
+  .portrait[data-vertical="up"] { --pitch: 2.5deg }
+  .portrait[data-vertical="down"] { --pitch: -2.5deg }
 }
 @media (max-width: 950px) {
   header, .portrait { grid-column: span 6 }

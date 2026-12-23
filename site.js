@@ -79,11 +79,6 @@ document.addEventListener('pointermove', event => {
 });
 document.documentElement.addEventListener('pointerleave', resetLook);
 window.addEventListener('blur', resetLook);
-// Alinha a máscara dos olhos à foto quadrada ampliada por object-fit: cover.
-new ResizeObserver(([entry]) => {
-  const { width, height } = entry.contentRect;
-  portrait.style.setProperty('--photo-size', Math.max(width, height) + 'px');
-  resetLook();
-}).observe(portrait);
+window.addEventListener("resize", resetLook);
 dialog.addEventListener('close', resetLook);
 motion.addEventListener('change', resetLook);

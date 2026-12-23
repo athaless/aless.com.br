@@ -1,14 +1,7 @@
-# aless-side-b
-The other side of Aless. A retro-inspired personal universe of music, motorcycles, memories, psychology and code.
+# aless.com.br
 
-
-## Prévia local
-
-Na raiz do repositório, execute `python -m http.server 8000 --bind 127.0.0.1` e abra http://127.0.0.1:8000/side-b/. No Windows, também é possível usar `py` no lugar de `python`.
-
-A pasta `side-b/` reúne as páginas, imagens e estilos da versão 59. O blog fica em `side-b/blog.html`. Ao integrar com o site principal, preserve o prefixo `/side-b/` e sirva somente os arquivos destinados ao público.
-
+Site profissional de Aless Oliveira. Abra `index.html` no navegador. Para testar o acesso ao Lado B, mantenha os clones `aless.com.br` e `aless-side-b` lado a lado. No servidor, use `/side-b/`.
 
 O fantoche e a capa do disco são carregados da pasta do Lado B. Sem ela, o player ainda abre. O conteúdo externo do SoundCloud é carregado apenas ao abrir o vinil. Fechar a janela interrompe o áudio.
 
-O retrato acompanha o mouse em nove posições, incluindo as diagonais. Toques não acionam o efeito e a preferência por redução de movimento é respeitada.
+O retrato inteiro se inclina suavemente e acompanha o mouse em nove posições, incluindo as diagonais. Toques não acionam o efeito e a preferência por redução de movimento é respeitada.
