@@ -134,6 +134,7 @@ aside [data-panel]::after { top: calc(50% - 17px) }
 #disc:is(:hover,:focus-visible) .vinyl { animation: spin 3s infinite linear }
 @keyframes spin { to { transform: rotate(360deg) } }
 dialog { width: min(90%, 500px); padding: 32px; border: none; background: var(--paper); color: inherit; border-radius: 22px }
+dialog:has(.signature) { width: min(92%, 760px); max-height: 90svh; padding: clamp(18px, 4vw, 32px) }
 dialog::backdrop { background: #14171199 }
 dialog form { float: right }
 dialog button { font: 28px/40px Arial; width: 40px; text-align: center }
