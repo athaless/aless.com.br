@@ -1,0 +1,198 @@
+* { box-sizing: border-box }
+body {
+  --ground: #e8e5db;
+  --paper: #faf8f0;
+  --ink: #232821;
+  --sage: #d6dec8;
+  --forest: #30483d;
+  --gap: 14px;
+  --pad: clamp(20px, 2.2vw, 36px);
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.45 Arial, sans-serif;
+}
+.dark {
+  --ground: #111513;
+  --paper: #282e2a;
+  --ink: #faf7ed;
+  --sage: #414e42;
+  --forest: #284337;
+}
+main {
+  width: min(94%, 1190px);
+  margin: 3vw auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+button, a {
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a { text-underline-offset: 4px }
+:focus-visible { outline: 3px solid #ce692f; outline-offset: 2px; z-index: 2 }
+main > *, aside > * {
+  position: relative;
+  border-radius: 22px;
+  background: var(--paper);
+  overflow: hidden;
+  padding: var(--pad);
+}
+header {
+  min-height: min(32vw, 390px);
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+.top, nav, small, #theme, #disc { font: 14px/1.5 'Courier New', monospace }
+.top { display: flex; justify-content: space-between; text-align: right }
+strong { font: bold 42px/.95 Georgia, serif; letter-spacing: -3px }
+strong span { color: #b55632 }
+time { font-size: 20px }
+h1, h2, [data-panel], .contact { font: normal clamp(25px, 2.3vw, 32px)/1.12 Georgia, serif; letter-spacing: -.04em }
+h1 { margin: 0; font-size: clamp(43px, 5.5vw, 74px); letter-spacing: -.065em }
+header p { margin: 12px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3 }
+nav { display: flex; gap: 24px }
+.portrait { grid-column: span 4; min-width: 0; padding: 0; aspect-ratio: auto }
+aside {
+  grid-column: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr 1.4fr auto;
+  gap: var(--gap);
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+aside > * { padding: 19px 22px }
+#theme, #disc { display: flex; align-items: center; gap: 12px }
+#theme span { font-size: 26px; line-height: 1 }
+.contact { background: var(--sage); display: flex; flex-direction: column; justify-content: center; text-decoration: none }
+.contact small { margin-top: 9px; letter-spacing: 0 }
+.area {
+  position: relative; overflow: hidden; border-radius: 22px;
+  font-family: Georgia, serif; line-height: 1.12; letter-spacing: -.04em;
+  grid-column: span 4;
+  font-size: clamp(21px, 2vw, 27px);
+  padding: clamp(16px, 1.6vw, 24px);
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+}
+.area small { margin-bottom: 12px; letter-spacing: .02em }
+[data-panel]::after, .contact::after {
+  content: "";
+  height: 34px;
+  background: center / 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13L13 3M4 3H13V12' stroke='%23232821' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font: 21px/34px Arial, sans-serif;
+  width: 34px;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.tech::after, .dark :is(.psychology,aside [data-panel],.contact)::after { filter: invert(1); border-color: #2226 }
+#copy { width: auto; font: 16px Arial, sans-serif; padding: 12px 18px; border-radius: 20px; background: var(--sage) }
+header small { display: block; margin-top: 9px; font-size: 13px }
+aside [data-panel], .contact { padding-right: 57px }
+aside [data-panel]::after { top: calc(50% - 17px) }
+:is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
+.work { background: #d1e2e9; color: #19384b }
+.study { background: #e3dceb; color: #493952 }
+.area svg { width: 108px; height: 76px; margin: auto auto 0 }
+.events { background: #ede4cf; color: #473828 }
+.psychology { background: var(--sage) }
+.area small { padding-right: 35px; font-size: 13px }
+.area { gap: 3px }
+.area img { width: 156px; height: 96px; object-fit: contain; margin: auto auto -15px; mix-blend-mode: multiply }
+.detail { font: 15px/1.35 Arial, sans-serif; letter-spacing: 0; margin-top: 6px }
+.dark .psychology img { filter: invert(1); mix-blend-mode: screen }
+.tech { color: #fffbee; background: var(--forest) }
+.writing { background: #ebcdb1; color: #35271e }
+.book {
+  position: absolute;
+  top: calc(100% - 90px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-10deg);
+  background: #913f2c;
+  color: #fff4d9;
+  padding: 27px 14px 90px 19px;
+  font-size: 23px;
+  border-left: 7px solid #713323;
+  box-shadow: 5px 3px #faf0db, 7px 4px #713323, 9px 7px 16px #55341b55;
+}
+.book i { display: block; font-size: 13px; letter-spacing: 0; width: 145px; margin-top: 12px }
+#disc { min-height: 88px; justify-content: center }
+.vinyl {
+  width: 58px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 3%, #bc623f 4% 28%, transparent 29%),
+    repeating-radial-gradient(circle, transparent 0 2px, #ffffff24 2px 3px),
+    conic-gradient(#131313, #555, #131313 30% 50%, #555, #131313 80%);
+}
+#disc:is(:hover,:focus-visible) .vinyl { animation: spin 3s infinite linear }
+@keyframes spin { to { transform: rotate(360deg) } }
+dialog { width: min(90%, 500px); padding: 32px; border: none; background: var(--paper); color: inherit; border-radius: 22px }
+dialog::backdrop { background: #14171199 }
+dialog form { float: right }
+dialog button { font: 28px/40px Arial; width: 40px; text-align: center }
+h2 { margin: 4px 0 25px }
+#brand { position: relative; min-height: 44px }
+#brand img { position: absolute; height: 66px; left: 90%; top: -10px; opacity: 0; transform: translateY(16px) rotate(-14deg); transition: opacity .25s, transform .25s; pointer-events: none }
+#brand:is(:hover,:focus-visible) img { opacity: 1; transform: rotate(9deg) }
+.puppet { max-height: 150px; max-width: 100%; display: block; margin: auto }
+.cover { width: 94px; float: left; margin: 0 16px 10px 0 }
+iframe { width: 100%; border: 0; margin-bottom: 12px }
+dt { font-weight: bold }
+dd { margin: 4px 0 16px }
+dialog { max-height: 86svh; overflow-wrap: anywhere }
+dialog form { position: sticky; top: 0; background: var(--paper); border-radius: 50% }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover }
+@media (hover:hover) and (pointer:fine) and (min-width:951px) and (prefers-reduced-motion:no-preference) {
+  .portrait::after {
+    content: ""; position: absolute; inset: 0;
+    background: center / cover url("olhar.webp");
+    mask-image: radial-gradient(ellipse 6% 1.8% at 39% 38.3%, black 65%, transparent),
+                radial-gradient(ellipse 6% 1.8% at 61% 38.3%, black 65%, transparent);
+    opacity: 0; transition: opacity .17s;
+  }
+  .portrait[data-look]::after { opacity: 1 }
+  .portrait[data-look="right"]::after { transform: scaleX(-1) }
+}
+@media (max-width: 950px) {
+  header, .portrait { grid-column: span 6 }
+  aside { grid-column: 1/-1; grid-template: auto / 1fr 1fr 1.6fr .65fr }
+  .area { grid-column: span 6; font-size: 24px }
+}
+@media (max-width: 700px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px }
+  header, aside, .area { grid-column: 1/-1 }
+  header { gap: 24px }
+  .portrait { grid-column: 1; grid-row: 2; height: 100%; min-height: 0 }
+  aside { grid-column: 2; grid-template: auto auto auto auto / 1fr }
+  aside > *, aside [data-panel], .contact { font-size: 18px; padding: 12px; overflow-wrap: anywhere }
+  aside [data-panel]::after, .contact::after { display: none }
+  #theme, .contact small { font-size: 12px }
+  #disc { min-height: 54px; padding: 7px }
+  .vinyl { width: 40px }
+  .portrait img { object-position: 48% center }
+  .area { font-size: 26px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important }
+}

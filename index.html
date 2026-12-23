@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aless Oliveira · Psicologia, tecnologia e escrita</title>
+  <meta name="description" content="Conheça Aless Oliveira, psicólogo, engenheiro de software e escritor em Gravataí, RS. Projetos, ensaios e contato.">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="top">
+        <button id="brand" aria-label="Descobrir o lado B"><strong>alss<span>.</span></strong><img data-side="mitentti-chapeu.png" alt=""></button>
+        <div>Gravataí, RS<br><time></time></div>
+      </div>
+      <div>
+        <h1>Aless Oliveira</h1>
+        <p>Software Engineer, Psicólogo e escritor.</p>
+        <small>Alessander Pires Oliveira · CRP 07/41959</small>
+      </div>
+      <nav aria-label="Perfis">
+        <a href="https://www.linkedin.com/in/alessander-oliveira/">LinkedIn ↗</a>
+        <a href="https://github.com/athaless">GitHub ↗</a>
+      </nav>
+    </header>
+    <div class="portrait"><img src="retrato.webp" alt="Retrato ilustrado de Aless Oliveira"></div>
+    <aside aria-label="Apresentação e contato">
+      <button id="theme"><span aria-hidden="true">☾</span> Tema escuro</button>
+      <button data-panel="sobre">Sobre mim</button>
+      <button class="contact" data-panel="contato">Vamos conversar?<small>Contato por e-mail</small></button>
+      <button id="disc" aria-label="Ouvir Nada é por acaso">
+        <span class="vinyl"></span>
+      </button>
+    </aside>
+    <button class="area work" data-panel="hp">
+      <small>Carreira</small>Product Owner na HP
+      <span class="detail">Produtos e tecnologia</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M23 55V14Q23 10 27 10H93Q97 10 97 14V55M29 16H91V50H29ZM23 55H97L109 66H11ZM11 66Q13 71 18 71H102Q107 71 109 66M52 59H68L71 62H49ZM51 26L43 33L51 40M69 26L77 33L69 40M63 24L57 42"/></svg>
+    </button>
+    <button class="area psychology" data-panel="psico">
+      <small>Psicologia · CRP 07/41959</small>Atendimento clínico
+      <span class="detail">Presencial e online à noite · Agenda fechada</span>
+      <img src="poltrona.webp" alt="">
+    </button>
+    <button class="area study" data-panel="estudo">
+      <small>Formação</small>Psicanálise
+      <span class="detail">Formação em andamento</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M60 23Q41 8 12 13v48q29-5 48 10 19-15 48-10V13Q79 8 60 23v48M12 20l-7 1v47q32-4 55 5 23-9 55-5V21l-7-1"/>
+        <path d="M78 14v25l6-6 6 3V12" fill="currentColor"/>
+        <path d="M21 24q17-1 30 6M21 31q17-1 30 6M21 38q17-1 30 6M21 45q17-1 24 3M69 51q13-7 30-6M69 58q13-7 30-6" stroke-width="1"/>
+      </svg>
+    </button>
+    <button class="area tech" data-panel="tech">
+      <small>Tecnologia &amp; IA</small>Sistemas e projetos
+      <span class="detail">Ideias que viram software</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M23 25V15H45M75 15H97V25M23 55V65H45M75 65H97V55M60 7L75 15L60 23L45 15ZM60 23V32M48 32H72V48H48ZM60 48V57M45 57H75V73H45ZM15 25H31V55H15ZM89 25H105V55H89ZM31 40H48M72 40H89M54 40H66M20 31H26M94 49H100"/></svg>
+    </button>
+    <button class="area events" data-panel="encontros">
+      <small>Encontros e palestras</small>Jornadas de Autoconhecimento
+      <span class="detail">Com Loeri Fátima Bazotti e convidados</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M60 68Q29 42 60 9Q91 42 60 68ZM46 36Q37 26 22 26Q22 60 60 68Q98 60 98 26Q83 26 74 36M26 46L9 43Q23 78 60 68Q97 78 111 43L94 46M60 68V29M49 51L60 60L71 51"/></svg>
+    </button>
+    <button class="area writing" data-panel="livro">
+      <small>Escrita</small>Psicofilosofando
+      <span class="detail">Do blog ao livro</span>
+      <span class="book" aria-hidden="true">Psicofilosofando<br><i>38 ensaios de um estudante de Psicologia</i></span>
+    </button>
+  </main>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Fechar">×</button></form>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </dialog>
+  <template id="sobre">
+    <p>Sempre gostei de entender como as coisas funcionam. E, quase inevitavelmente, depois de entendê-las, começo a imaginar como poderiam funcionar de outra maneira.</p>
+    <p>Foi assim que me aproximei da programação. Passei anos escrevendo código e transformando problemas do cotidiano em sistemas.</p>
+    <p>Com o tempo, outras perguntas foram ganhando espaço. Por que duas pessoas podem viver uma mesma situação de maneiras tão diferentes? Acabei voltando à faculdade. Dessa vez, para estudar Psicologia.</p>
+    <p>Foi durante o curso que comecei a escrever o Psicofilosofando. Hoje, enquanto reúno esses textos em livro, sigo estudando Psicanálise.</p>
+    <p>Mais recentemente, a inteligência artificial me ajudou a redescobrir o prazer de criar. Voltei a abrir projetos que estavam guardados havia anos. O VirtualBOSS é um deles. Agora, quando penso em outra maneira de fazer alguma coisa, consigo experimentar a ideia e ver o que funciona.</p>
+    <p>A tecnologia mudou bastante desde que escrevi minhas primeiras linhas de código. A curiosidade continua praticamente a mesma.</p>
+    <p>E, quando sobra algum tempo, ainda tem uma guitarra por perto.</p>
+  </template>
+  <template id="hp">
+    <p>Comecei na engenharia de software escrevendo código. Hoje, como Product Owner na HP, trabalho com equipes internacionais para definir o que desenvolver e em que ordem.</p>
+    <p>Uma das partes que mais me interessa acontece antes da primeira linha de código. Que problema estamos tentando resolver e para quem?</p>
+  </template>
+  <template id="psico">
+    <p><b>Alessander Pires Oliveira</b><br>Psicólogo · CRP 07/41959</p>
+    <p>Os atendimentos serão presenciais e online, no período da noite. A agenda ainda está fechada.</p>
+    <p>Quando abrir, os horários disponíveis aparecerão aqui.</p>
+  </template>
+  <template id="estudo">
+    <p>Depois da graduação em Psicologia, escolhi aprofundar meus estudos em Psicanálise. Minha formação está em andamento.</p>
+  </template>
+  <template id="tech">
+    <p>Uso inteligência artificial para explorar ideias, testar soluções e revisitar sistemas que desenvolvi anos atrás.</p>
+    <dl>
+      <dt>IVENA</dt><dd>Gestão de instituições e comunidades. Estou desenvolvendo ferramentas para organizar cadastros, grupos, atividades e contribuições.</dd>
+      <dt>VirtualBOSS</dt><dd>Uma nova versão de um projeto antigo meu para acompanhar projetos, tarefas e o trabalho das equipes.</dd>
+      <dt>MiniBiblio</dt><dd>Projeto em parceria com Mauro para organizar bibliotecas e seus acervos.</dd>
+    </dl>
+  </template>
+  <template id="encontros">
+    <p>Com Loeri Fátima Bazotti e convidados, estamos preparando encontros e palestras sobre emoções, relações humanas e desenvolvimento pessoal.</p>
+    <p>São atividades educativas, independentes do atendimento clínico.</p>
+  </template>
+  <template id="contato">
+    <p>Quer conversar sobre algum projeto ou compartilhar uma ideia?</p>
+    <p><a id="email" href="mailto:athaless@gmail.com">athaless@gmail.com</a></p>
+    <button id="copy" aria-live="polite">Copiar e-mail</button>
+  </template>
+  <template id="album">
+    <img class="cover" data-side="colling-062037.webp" alt="Capa de Nada é por acaso">
+    <p>Uma pergunta do Vico no Bar Opinião acabou virando um disco. Em 2008, lancei <i>Nada é por acaso</i> com meu grande amigo Vinicius Colling. Bora escutar?</p>
+    <iframe title="Álbum Nada é por acaso no SoundCloud" loading="lazy" height="310" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falessander-oliveira%2Fsets%2Fnada-por-acaso&amp;auto_play=false"></iframe>
+    <a href="https://soundcloud.com/alessander-oliveira/sets/nada-por-acaso">Ouvir no SoundCloud ↗</a>
+  </template>
+  <template id="livro">
+    <p>Queria escrever um texto por mês durante a faculdade de Psicologia. O ritmo variou e ficaram 38 ensaios. Agora estou reunindo esses textos em livro.</p>
+    <p>De vez em quando, o assunto de uma aula reaparecia onde eu menos esperava. Foi assim que Descartes e os biscoitos Tostines acabaram no mesmo texto.</p>
+    <a href="https://psicofilosofando.wordpress.com/">Ler no blog original ↗</a>
+  </template>
+  <template id="lado-b">
+    <img class="puppet" data-side="mitentti-chapeu.png" alt="Mago Magrão">
+    <p>Você já conhece o lado A. Quer virar o disco?</p>
+    <a href="/side-b/">Entrar no lado B ↗</a>
+  </template>
+</body>
+</html>
