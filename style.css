@@ -5,7 +5,7 @@ body {
   --ink: #232821;
   --sage: #d6dec8;
   --forest: #30483d;
-  --gap: 7px;
+  --gap: 14px;
   --pad: clamp(20px, 2.2vw, 36px);
   margin: 0;
   min-height: 100svh;
@@ -48,6 +48,7 @@ main > *, aside > * {
   padding: var(--pad);
 }
 header {
+  min-height: min(32vw, 390px);
   grid-column: span 5;
   display: flex;
   flex-direction: column;
@@ -62,26 +63,8 @@ time { font-size: 20px }
 h1, h2, [data-panel], .contact { font: normal clamp(25px, 2.3vw, 32px)/1.12 Georgia, serif; letter-spacing: -.04em }
 h1 { margin: 0; font-size: clamp(43px, 5.5vw, 74px); letter-spacing: -.065em }
 header p { margin: 12px 0 0; font-size: clamp(18px, 1.7vw, 23px); line-height: 1.3 }
-.current {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: transparent;
-  border-radius: 0;
-  padding: 12px 4px 8px;
-  margin: 0;
-  font: normal clamp(21px, 2vw, 27px)/1.2 Georgia, serif;
-  letter-spacing: -.025em;
-}
-.current::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid currentColor;
-  opacity: .25;
-}
 nav { display: flex; gap: 24px }
-.portrait { grid-column: span 4; width: 100%; height: 100%; min-width: 0; object-fit: cover; padding: 0 }
+.portrait { grid-column: span 4; min-width: 0; padding: 0; aspect-ratio: auto }
 aside {
   grid-column: span 3;
   display: grid;
@@ -99,16 +82,18 @@ aside > * { padding: 19px 22px }
 .area {
   position: relative; overflow: hidden; border-radius: 22px;
   font-family: Georgia, serif; line-height: 1.12; letter-spacing: -.04em;
-  grid-column: span 3;
+  grid-column: span 4;
   font-size: clamp(21px, 2vw, 27px);
   padding: clamp(16px, 1.6vw, 24px);
   display: flex;
   flex-direction: column;
-  height: clamp(245px, 21vw, 280px);
+  min-height: 245px;
 }
 .area small { margin-bottom: 12px; letter-spacing: .02em }
 [data-panel]::after, .contact::after {
-  content: '↗';
+  content: "";
+  height: 34px;
+  background: center / 16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13L13 3M4 3H13V12' stroke='%23232821' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
   position: absolute;
   top: 16px;
   right: 16px;
@@ -119,36 +104,27 @@ aside > * { padding: 19px 22px }
   border-radius: 50%;
   transition: transform .2s;
 }
+.tech::after, .dark :is(.psychology,aside [data-panel],.contact)::after { filter: invert(1); border-color: #2226 }
+#copy { width: auto; font: 16px Arial, sans-serif; padding: 12px 18px; border-radius: 20px; background: var(--sage) }
+header small { display: block; margin-top: 9px; font-size: 13px }
 aside [data-panel], .contact { padding-right: 57px }
 aside [data-panel]::after { top: calc(50% - 17px) }
 :is([data-panel], .contact):hover::after { transform: translate(3px,-3px) }
 .work { background: #d1e2e9; color: #19384b }
-.company { margin: auto; width: 90px }
 .study { background: #e3dceb; color: #493952 }
-.study h3 { font: inherit; margin: 0 }
-.study svg { width: 118px; margin: auto }
+.area svg { width: 108px; height: 76px; margin: auto auto 0 }
+.events { background: #ede4cf; color: #473828 }
+.psychology { background: var(--sage) }
+.area small { padding-right: 35px; font-size: 13px }
+.area { gap: 3px }
+.area img { width: 156px; height: 96px; object-fit: contain; margin: auto auto -15px; mix-blend-mode: multiply }
 .detail { font: 15px/1.35 Arial, sans-serif; letter-spacing: 0; margin-top: 6px }
-@media (min-width: 951px) {
-  main { grid-template-columns: repeat(60, minmax(0, 1fr)) }
-  header { grid-column: span 25 }
-  .portrait { grid-column: span 20 }
-  aside { grid-column: span 15 }
-  .area { grid-column: span 12; padding: 17px; font-size: clamp(21px, 1.85vw, 25px) }
-  .tech .product { font-size: clamp(46px, 4.6vw, 58px) }
-}
-.psychology img { height: 39%; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply }
 .dark .psychology img { filter: invert(1); mix-blend-mode: screen }
 .tech { color: #fffbee; background: var(--forest) }
-.product {
-  margin: auto;
-  font: 600 64px/1 Arial, sans-serif;
-  letter-spacing: -.065em;
-  color: #dce9b8;
-}
 .writing { background: #ebcdb1; color: #35271e }
 .book {
   position: absolute;
-  top: 49%;
+  top: calc(100% - 90px);
   left: 50%;
   transform: translateX(-50%) rotate(-10deg);
   background: #913f2c;
@@ -169,8 +145,6 @@ aside [data-panel]::after { top: calc(50% - 17px) }
     repeating-radial-gradient(circle, transparent 0 2px, #ffffff24 2px 3px),
     conic-gradient(#131313, #555, #131313 30% 50%, #555, #131313 80%);
 }
-.wizard { position: absolute; transform: translateX(0); opacity: 0; transition: .3s }
-#disc:is(:hover,:focus-visible) .wizard { opacity: 1; transform: translateX(-44px); font-size: 28px }
 #disc:is(:hover,:focus-visible) .vinyl { animation: spin 3s infinite linear }
 @keyframes spin { to { transform: rotate(360deg) } }
 dialog { width: min(90%, 500px); padding: 32px; border: none; background: var(--paper); color: inherit; border-radius: 22px }
@@ -178,8 +152,27 @@ dialog::backdrop { background: #14171199 }
 dialog form { float: right }
 dialog button { font: 28px/40px Arial; width: 40px; text-align: center }
 h2 { margin: 4px 0 25px }
-@media (min-width: 701px) and (max-width: 950px) {
-  main .writing { grid-column: 1/-1 }
+#brand { position: relative; min-height: 44px }
+#brand img { position: absolute; height: 66px; left: 90%; top: -10px; opacity: 0; transform: translateY(16px) rotate(-14deg); transition: opacity .25s, transform .25s; pointer-events: none }
+#brand:is(:hover,:focus-visible) img { opacity: 1; transform: rotate(9deg) }
+.puppet { max-height: 150px; max-width: 100%; display: block; margin: auto }
+.cover { width: 94px; float: left; margin: 0 16px 10px 0 }
+iframe { width: 100%; border: 0; margin-bottom: 12px }
+dt { font-weight: bold }
+dd { margin: 4px 0 16px }
+dialog { max-height: 86svh; overflow-wrap: anywhere }
+dialog form { position: sticky; top: 0; background: var(--paper); border-radius: 50% }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover }
+@media (hover:hover) and (pointer:fine) and (min-width:951px) and (prefers-reduced-motion:no-preference) {
+  .portrait::after {
+    content: ""; position: absolute; inset: 0;
+    background: center / cover url("olhar.webp");
+    mask-image: radial-gradient(ellipse 6% 1.8% at 39% 38.3%, black 65%, transparent),
+                radial-gradient(ellipse 6% 1.8% at 61% 38.3%, black 65%, transparent);
+    opacity: 0; transition: opacity .17s;
+  }
+  .portrait[data-look]::after { opacity: 1 }
+  .portrait[data-look="right"]::after { transform: scaleX(-1) }
 }
 @media (max-width: 950px) {
   header, .portrait { grid-column: span 6 }
@@ -197,7 +190,7 @@ h2 { margin: 4px 0 25px }
   #theme, .contact small { font-size: 12px }
   #disc { min-height: 54px; padding: 7px }
   .vinyl { width: 40px }
-  .portrait { object-position: 48% center }
+  .portrait img { object-position: 48% center }
   .area { font-size: 26px }
 }
 @media (prefers-reduced-motion: reduce) {

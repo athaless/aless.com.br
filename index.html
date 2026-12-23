@@ -12,52 +12,61 @@
   <main>
     <header>
       <div class="top">
-        <strong>alss<span>.</span></strong>
+        <button id="brand" aria-label="Descobrir o lado B"><strong>alss<span>.</span></strong><img data-side="mitentti-chapeu.png" alt=""></button>
         <div>Gravataí, RS<br><time></time></div>
       </div>
       <div>
         <h1>Aless Oliveira</h1>
         <p>Software Engineer, Psicólogo e escritor.</p>
+        <small>Alessander Pires Oliveira · CRP 07/41959</small>
       </div>
       <nav aria-label="Perfis">
         <a href="https://www.linkedin.com/in/alessander-oliveira/">LinkedIn ↗</a>
         <a href="https://github.com/athaless">GitHub ↗</a>
       </nav>
     </header>
-    <img class="portrait" src="retrato.webp" alt="Retrato ilustrado de Aless Oliveira">
+    <div class="portrait"><img src="retrato.webp" alt="Retrato ilustrado de Aless Oliveira"></div>
     <aside aria-label="Apresentação e contato">
       <button id="theme"><span aria-hidden="true">☾</span> Tema escuro</button>
       <button data-panel="sobre">Sobre mim</button>
-      <a class="contact" href="https://www.linkedin.com/in/alessander-oliveira/">Vamos conversar? <small>Contato pelo LinkedIn</small></a>
-      <button id="disc" aria-label="Descobrir o lado B">
-        <span class="vinyl"></span><span class="wizard" aria-hidden="true">🧙</span>
+      <button class="contact" data-panel="contato">Vamos conversar?<small>Contato por e-mail</small></button>
+      <button id="disc" aria-label="Ouvir Nada é por acaso">
+        <span class="vinyl"></span>
       </button>
     </aside>
-    <h2 class="current">O que ando fazendo por aí</h2>
     <button class="area work" data-panel="hp">
-      <small>Trabalho</small>Product Owner na HP
-      <img class="company" src="hp.svg" alt="">
+      <small>Carreira</small>Product Owner na HP
+      <span class="detail">Produtos e tecnologia</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M23 55V14Q23 10 27 10H93Q97 10 97 14V55M29 16H91V50H29ZM23 55H97L109 66H11ZM11 66Q13 71 18 71H102Q107 71 109 66M52 59H68L71 62H49ZM51 26L43 33L51 40M69 26L77 33L69 40M63 24L57 42"/></svg>
     </button>
     <button class="area psychology" data-panel="psico">
-      <small>Psicologia</small>Atendimento clínico<span class="detail">Presencial e online à noite</span>
+      <small>Psicologia · CRP 07/41959</small>Atendimento clínico
+      <span class="detail">Presencial e online à noite · Agenda fechada</span>
       <img src="poltrona.webp" alt="">
     </button>
-    <section class="area study">
-      <small>Em andamento</small>
-      <h3>Formação em Psicanálise</h3>
+    <button class="area study" data-panel="estudo">
+      <small>Formação</small>Psicanálise
+      <span class="detail">Formação em andamento</span>
       <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
         <path d="M60 23Q41 8 12 13v48q29-5 48 10 19-15 48-10V13Q79 8 60 23v48M12 20l-7 1v47q32-4 55 5 23-9 55-5V21l-7-1"/>
         <path d="M78 14v25l6-6 6 3V12" fill="currentColor"/>
         <path d="M21 24q17-1 30 6M21 31q17-1 30 6M21 38q17-1 30 6M21 45q17-1 24 3M69 51q13-7 30-6M69 58q13-7 30-6" stroke-width="1"/>
       </svg>
-    </section>
+    </button>
     <button class="area tech" data-panel="tech">
-      <small>Tecnologia</small>Criando o IVENA
-      <span class="product">ivena</span>
+      <small>Tecnologia &amp; IA</small>Sistemas e projetos
+      <span class="detail">Ideias que viram software</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M23 25V15H45M75 15H97V25M23 55V65H45M75 65H97V55M60 7L75 15L60 23L45 15ZM60 23V32M48 32H72V48H48ZM60 48V57M45 57H75V73H45ZM15 25H31V55H15ZM89 25H105V55H89ZM31 40H48M72 40H89M54 40H66M20 31H26M94 49H100"/></svg>
+    </button>
+    <button class="area events" data-panel="encontros">
+      <small>Encontros e palestras</small>Jornadas de Autoconhecimento
+      <span class="detail">Com Loeri Fátima Bazotti e convidados</span>
+      <svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M60 68Q29 42 60 9Q91 42 60 68ZM46 36Q37 26 22 26Q22 60 60 68Q98 60 98 26Q83 26 74 36M26 46L9 43Q23 78 60 68Q97 78 111 43L94 46M60 68V29M49 51L60 60L71 51"/></svg>
     </button>
     <button class="area writing" data-panel="livro">
-      <small>Escrita</small>Do blog ao livro
-      <span class="book">Psicofilosofando<br><i>38 ensaios de um estudante de Psicologia</i></span>
+      <small>Escrita</small>Psicofilosofando
+      <span class="detail">Do blog ao livro</span>
+      <span class="book" aria-hidden="true">Psicofilosofando<br><i>38 ensaios de um estudante de Psicologia</i></span>
     </button>
   </main>
   <dialog aria-labelledby="title">
@@ -66,22 +75,48 @@
     <div id="content"></div>
   </dialog>
   <template id="sobre">
-    <p>Comecei pela Ciência da Computação. Anos depois, voltei à sala de aula para estudar Psicologia. Foi nessa época que comecei a escrever o Psicofilosofando.</p>
-    <p>Na HP, atuo como Product Owner. Fora do trabalho, desenvolvo projetos próprios. Entre uma coisa e outra, toco guitarra. Essa parte da história fica no lado B.</p>
+    <p>Sempre gostei de entender como as coisas funcionam. E, quase inevitavelmente, depois de entendê-las, começo a imaginar como poderiam funcionar de outra maneira.</p>
+    <p>Foi assim que me aproximei da programação. Passei anos escrevendo código e transformando problemas do cotidiano em sistemas.</p>
+    <p>Com o tempo, outras perguntas foram ganhando espaço. Por que duas pessoas podem viver uma mesma situação de maneiras tão diferentes? Acabei voltando à faculdade. Dessa vez, para estudar Psicologia.</p>
+    <p>Foi durante o curso que comecei a escrever o Psicofilosofando. Hoje, enquanto reúno esses textos em livro, sigo estudando Psicanálise.</p>
+    <p>Mais recentemente, a inteligência artificial me ajudou a redescobrir o prazer de criar. Voltei a abrir projetos que estavam guardados havia anos. O VirtualBOSS é um deles. Agora, quando penso em outra maneira de fazer alguma coisa, consigo experimentar a ideia e ver o que funciona.</p>
+    <p>A tecnologia mudou bastante desde que escrevi minhas primeiras linhas de código. A curiosidade continua praticamente a mesma.</p>
+    <p>E, quando sobra algum tempo, ainda tem uma guitarra por perto.</p>
   </template>
   <template id="hp">
-    <p>Na HP, trabalho como Product Owner. Parte do meu trabalho é entender o que as pessoas precisam, definir prioridades e acompanhar as entregas com o time de engenharia.</p>
-    <a href="https://www.linkedin.com/in/alessander-oliveira/">Ver trajetória no LinkedIn ↗</a>
+    <p>Comecei na engenharia de software escrevendo código. Hoje, como Product Owner na HP, trabalho com equipes internacionais para definir o que desenvolver e em que ordem.</p>
+    <p>Uma das partes que mais me interessa acontece antes da primeira linha de código. Que problema estamos tentando resolver e para quem?</p>
   </template>
   <template id="psico">
-    <p>Os atendimentos serão presenciais e online, no período da noite.</p>
-    <p>Quando a agenda abrir, tu poderás consultar os horários disponíveis aqui.</p>
+    <p><b>Alessander Pires Oliveira</b><br>Psicólogo · CRP 07/41959</p>
+    <p>Os atendimentos serão presenciais e online, no período da noite. A agenda ainda está fechada.</p>
+    <p>Quando abrir, os horários disponíveis aparecerão aqui.</p>
+  </template>
+  <template id="estudo">
+    <p>Depois da graduação em Psicologia, escolhi aprofundar meus estudos em Psicanálise. Minha formação está em andamento.</p>
   </template>
   <template id="tech">
-    <p>O IVENA é um projeto meu que nasceu de uma pergunta bem prática.</p>
-    <p>Como organizar o trabalho de uma instituição quando uma mesma pessoa participa de vários grupos e desempenha funções diferentes em cada um?</p>
-    <p>Essa é uma das questões que estou trabalhando no <b>IVENA</b>, um sistema em desenvolvimento para gestão de instituições e comunidades. Ele reúne cadastros, atividades, grupos e contribuições.</p>
-    <a href="https://github.com/athaless">Meu perfil no GitHub ↗</a>
+    <p>Uso inteligência artificial para explorar ideias, testar soluções e revisitar sistemas que desenvolvi anos atrás.</p>
+    <dl>
+      <dt>IVENA</dt><dd>Gestão de instituições e comunidades. Estou desenvolvendo ferramentas para organizar cadastros, grupos, atividades e contribuições.</dd>
+      <dt>VirtualBOSS</dt><dd>Uma nova versão de um projeto antigo meu para acompanhar projetos, tarefas e o trabalho das equipes.</dd>
+      <dt>MiniBiblio</dt><dd>Projeto em parceria com Mauro para organizar bibliotecas e seus acervos.</dd>
+    </dl>
+  </template>
+  <template id="encontros">
+    <p>Com Loeri Fátima Bazotti e convidados, estamos preparando encontros e palestras sobre emoções, relações humanas e desenvolvimento pessoal.</p>
+    <p>São atividades educativas, independentes do atendimento clínico.</p>
+  </template>
+  <template id="contato">
+    <p>Quer conversar sobre algum projeto ou compartilhar uma ideia?</p>
+    <p><a id="email" href="mailto:athaless@gmail.com">athaless@gmail.com</a></p>
+    <button id="copy" aria-live="polite">Copiar e-mail</button>
+  </template>
+  <template id="album">
+    <img class="cover" data-side="colling-062037.webp" alt="Capa de Nada é por acaso">
+    <p>Uma pergunta do Vico no Bar Opinião acabou virando um disco. Em 2008, lancei <i>Nada é por acaso</i> com meu grande amigo Vinicius Colling. Bora escutar?</p>
+    <iframe title="Álbum Nada é por acaso no SoundCloud" loading="lazy" height="310" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Falessander-oliveira%2Fsets%2Fnada-por-acaso&amp;auto_play=false"></iframe>
+    <a href="https://soundcloud.com/alessander-oliveira/sets/nada-por-acaso">Ouvir no SoundCloud ↗</a>
   </template>
   <template id="livro">
     <p>Queria escrever um texto por mês durante a faculdade de Psicologia. O ritmo variou e ficaram 38 ensaios. Agora estou reunindo esses textos em livro.</p>
@@ -89,6 +124,7 @@
     <a href="https://psicofilosofando.wordpress.com/">Ler no blog original ↗</a>
   </template>
   <template id="lado-b">
+    <img class="puppet" data-side="mitentti-chapeu.png" alt="Mago Magrão">
     <p>Você já conhece o lado A. Quer virar o disco?</p>
     <a href="/side-b/">Entrar no lado B ↗</a>
   </template>
